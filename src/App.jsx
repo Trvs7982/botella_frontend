@@ -30,32 +30,38 @@ const features = [
   {
     icon: BellRing,
     title: 'Recordatorios inteligentes',
-    text: 'Alertas suaves por luz, vibracion y app segun tu ritmo diario.',
+    text: 'WaterLife aprende tus horarios y envia senales por luz, vibracion o app justo cuando tu consumo baja. Puedes ajustar intensidad, frecuencia y momentos de silencio.',
+    animation: 'pulse',
   },
   {
     icon: Activity,
     title: 'App de seguimiento',
-    text: 'Metas, progreso y patrones de consumo con visuales claros.',
+    text: 'La app convierte cada sorbo en progreso visible: metas por dia, historial semanal, rachas y recomendaciones simples segun actividad, clima y rutina.',
+    animation: 'chart',
   },
   {
     icon: Apple,
     title: 'Sabores naturales',
-    text: 'Pods aromaticos inspirados en frutas tropicales colombianas.',
+    text: 'Los pods aromaticos activan la percepcion de sabor sin azucar. Cambia entre lulo, maracuya, gulupa o mezclas tropicales y regula la intensidad.',
+    animation: 'flavor',
   },
   {
     icon: Trophy,
     title: 'Gamificacion',
-    text: 'Rachas, logros y retos para convertir hidratacion en habito.',
+    text: 'Rachas, logros y pequenos retos hacen que el habito sea mas facil de sostener. Cada objetivo cumplido refuerza tu constancia sin presion.',
+    animation: 'trophy',
   },
   {
     icon: Recycle,
     title: 'Diseno reutilizable',
-    text: 'Materiales durables para reducir botellas de un solo uso.',
+    text: 'Cuerpo durable, piezas reemplazables y pods compactos reducen residuos de botellas desechables mientras mantienen una experiencia premium diaria.',
+    animation: 'cycle',
   },
   {
     icon: Watch,
     title: 'Salud y fitness',
-    text: 'Sincronizacion con bienestar, entrenamiento y descanso.',
+    text: 'Conecta hidratacion con movimiento, descanso y bienestar. WaterLife prepara metas mas inteligentes para dias de oficina, entrenamiento o calor.',
+    animation: 'sync',
   },
 ]
 
@@ -242,7 +248,7 @@ function Hero() {
           <h1 className="mt-6 text-5xl font-semibold leading-tight text-slate-950 sm:text-6xl lg:text-7xl dark:text-white">
             Transforma tu hidratacion con WaterLife
           </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-slate-650 md:mx-0 dark:text-slate-300">
+          <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-slate-600 md:mx-0 dark:text-slate-300">
             La botella inteligente que convierte el habito de tomar agua en una experiencia saludable y tecnologica.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center md:justify-start">
@@ -328,18 +334,119 @@ function Features() {
           text="Cada detalle esta disenado para que tomar agua sea automatico, medible y agradable."
         />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {features.map(({ icon: Icon, title, text }, index) => (
+          {features.map(({ icon: Icon, title, text, animation }, index) => (
             <Reveal key={title} delay={index * 0.03} className="group rounded-lg border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl dark:border-white/10 dark:bg-white/5">
-              <motion.div whileHover={{ rotate: 8, scale: 1.08 }} className="mb-6 grid size-12 place-items-center rounded-lg bg-cyan-100 text-cyan-700 dark:bg-cyan-300 dark:text-slate-950">
-                <Icon size={22} />
-              </motion.div>
+              <div className="mb-6 flex items-start justify-between gap-4">
+                <motion.div whileHover={{ rotate: 8, scale: 1.08 }} className="grid size-12 place-items-center rounded-lg bg-cyan-100 text-cyan-700 dark:bg-cyan-300 dark:text-slate-950">
+                  <Icon size={22} />
+                </motion.div>
+                <FeatureAnimation type={animation} />
+              </div>
               <h3 className="text-xl font-semibold text-slate-950 dark:text-white">{title}</h3>
-              <p className="mt-3 leading-7 text-slate-600 dark:text-slate-300">{text}</p>
+              <p className="mt-3 min-h-32 leading-7 text-slate-600 dark:text-slate-300">{text}</p>
             </Reveal>
           ))}
         </div>
       </div>
     </section>
+  )
+}
+
+function FeatureAnimation({ type }) {
+  if (type === 'pulse') {
+    return (
+      <div className="relative grid h-16 w-24 place-items-center overflow-hidden rounded-lg bg-cyan-50 dark:bg-cyan-300/10">
+        {[0, 0.7, 1.4].map((delay) => (
+          <motion.span
+            key={delay}
+            className="absolute size-8 rounded-full border border-cyan-400"
+            animate={{ scale: [0.4, 1.9], opacity: [0.8, 0] }}
+            transition={{ duration: 2.1, delay, repeat: Infinity, ease: 'easeOut' }}
+          />
+        ))}
+        <BellRing size={19} className="relative z-10 text-cyan-700 dark:text-cyan-200" />
+      </div>
+    )
+  }
+
+  if (type === 'chart') {
+    return (
+      <div className="flex h-16 w-24 items-end gap-1.5 rounded-lg bg-cyan-50 p-3 dark:bg-cyan-300/10">
+        {[38, 58, 44, 74, 92].map((height, index) => (
+          <motion.span
+            key={height}
+            className="w-full rounded-t bg-cyan-500"
+            initial={{ height: 8 }}
+            whileInView={{ height }}
+            viewport={{ once: false }}
+            transition={{ duration: 0.9, delay: index * 0.12, repeat: Infinity, repeatType: 'reverse', repeatDelay: 1.1 }}
+          />
+        ))}
+      </div>
+    )
+  }
+
+  if (type === 'flavor') {
+    return (
+      <div className="relative h-16 w-24 overflow-hidden rounded-lg bg-gradient-to-br from-emerald-50 to-cyan-100 dark:from-emerald-300/10 dark:to-cyan-300/10">
+        {['bg-emerald-400', 'bg-cyan-400', 'bg-lime-400', 'bg-sky-400'].map((color, index) => (
+          <motion.span
+            key={color}
+            className={`absolute bottom-2 size-3 rounded-full ${color}`}
+            style={{ left: `${18 + index * 16}%` }}
+            animate={{ y: [0, -34, 0], opacity: [0.25, 1, 0.25] }}
+            transition={{ duration: 2.4, delay: index * 0.25, repeat: Infinity, ease: 'easeInOut' }}
+          />
+        ))}
+      </div>
+    )
+  }
+
+  if (type === 'trophy') {
+    return (
+      <div className="relative grid h-16 w-24 place-items-center rounded-lg bg-cyan-50 dark:bg-cyan-300/10">
+        <motion.div
+          animate={{ rotate: [-5, 5, -5], scale: [1, 1.08, 1] }}
+          transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+          className="text-emerald-500"
+        >
+          <Trophy size={25} />
+        </motion.div>
+        <motion.span
+          className="absolute right-4 top-3 rounded bg-emerald-400 px-1.5 py-0.5 text-[10px] font-bold text-slate-950"
+          animate={{ y: [4, -3, 4], opacity: [0.65, 1, 0.65] }}
+          transition={{ duration: 1.8, repeat: Infinity }}
+        >
+          +1
+        </motion.span>
+      </div>
+    )
+  }
+
+  if (type === 'cycle') {
+    return (
+      <div className="grid h-16 w-24 place-items-center rounded-lg bg-emerald-50 dark:bg-emerald-300/10">
+        <motion.div
+          animate={{ rotate: 360 }}
+          transition={{ duration: 5, repeat: Infinity, ease: 'linear' }}
+          className="text-emerald-600 dark:text-emerald-300"
+        >
+          <Recycle size={28} />
+        </motion.div>
+      </div>
+    )
+  }
+
+  return (
+    <div className="relative h-16 w-24 overflow-hidden rounded-lg bg-cyan-50 dark:bg-cyan-300/10">
+      <motion.span
+        className="absolute left-3 top-5 h-2 w-2 rounded-full bg-cyan-500"
+        animate={{ x: [0, 64, 0], opacity: [0.2, 1, 0.2] }}
+        transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+      />
+      <div className="absolute left-4 top-7 h-px w-16 bg-cyan-300" />
+      <HeartPulse className="absolute right-3 top-5 text-cyan-700 dark:text-cyan-200" size={21} />
+    </div>
   )
 }
 
